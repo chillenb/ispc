@@ -191,6 +191,9 @@ static ISPCTarget lCanonicalizeTarget(ISPCTarget target, TargetOS os, bool apply
 
     // Apply nozmm transformation when ZMM is disabled
     // nozmm target is not explicitly visible for user but should be used when ZMM is disabled.
+    if (target == ISPCTarget::avx512skx_x8 && g->opt.disableZMM) {
+        target = ISPCTarget::avx512skx_x8_nozmm;
+    }
     if (target == ISPCTarget::avx512skx_x16 && g->opt.disableZMM) {
         target = ISPCTarget::avx512skx_x16_nozmm;
     }
