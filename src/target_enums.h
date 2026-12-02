@@ -60,6 +60,7 @@ enum class ISPCTarget {
     avx2vnni_i32x16,
     avx512skx_x4,
     avx512skx_x8,
+    avx512skx_x8_nozmm,
     avx512skx_x16,
     avx512skx_x16_nozmm,
     avx512skx_x32,
@@ -138,6 +139,7 @@ std::pair<std::vector<ISPCTarget>, std::string> ParseISPCTargets(const char *tar
 std::string ISPCTargetToString(ISPCTarget target);
 bool ISPCTargetIsX86(ISPCTarget target);
 bool ISPCTargetIsApxCapable(ISPCTarget target);
+bool ISPCTargetIsAVX512x8(ISPCTarget target);
 bool ISPCTargetIsNeon(ISPCTarget target);
 bool ISPCTargetIsRiscV(ISPCTarget target);
 bool ISPCTargetIsWasm(ISPCTarget target);
